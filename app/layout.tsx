@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans_Arabic } from "next/font/google";
+import Script from "next/script";
 import { Footer } from "@/components/layout/Footer";
 import { site } from "@/content/opening";
 import "./globals.css";
@@ -32,6 +33,12 @@ export default function RootLayout({
       <body className="min-h-full font-sans antialiased">
         {children}
         <Footer />
+        {/* GA4 (G-5QWSWF40P1) is configured inside this container: don't add gtag.js too, it double counts. */}
+        {process.env.VERCEL_ENV === "production" && (
+          <Script id="gtm" strategy="afterInteractive">
+            {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MLRR2GX9');`}
+          </Script>
+        )}
       </body>
     </html>
   );
