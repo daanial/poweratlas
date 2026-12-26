@@ -18,7 +18,7 @@ Persian-first interactive experience that teaches how political power moves thro
 - Next.js App Router + TypeScript + Tailwind v4
 - GSAP / ScrollTrigger
 - D3 (available for richer viz)
-- Vazirmatn via `next/font`
+- Abar via `next/font/local` (FontIran-licensed files in `app/fonts/`, not for reuse)
 - RTL (`lang="fa"` / `dir="rtl"`)
 
 ## Develop
