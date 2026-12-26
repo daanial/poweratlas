@@ -28,8 +28,8 @@
   --surface: var(--ink);
   --muted: color-mix(in srgb, var(--cream) 55%, transparent);
 
-  --font-display: var(--font-ibm-plex-sans-arabic), "IBM Plex Sans Arabic", Tahoma, sans-serif;
-  --font-body: var(--font-ibm-plex-sans-arabic), "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  --font-display: var(--font-abar), Tahoma, sans-serif;
+  --font-body: var(--font-abar), Tahoma, sans-serif;
 
   --radius-sharp: 0px;
   --radius-sm: 0.5rem;
@@ -53,7 +53,7 @@
   --color-law: var(--law);
   --color-line: var(--line);
   --color-muted: var(--muted);
-  --font-sans: var(--font-ibm-plex-sans-arabic);
+  --font-sans: var(--font-abar);
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.7;
   --text-sm: 0.9375rem;

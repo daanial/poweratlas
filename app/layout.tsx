@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans_Arabic } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import { Footer } from "@/components/layout/Footer";
 import { site } from "@/content/opening";
 import "./globals.css";
 
-const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic", "latin"],
-  variable: "--font-ibm-plex-sans-arabic",
+// Only 400 and 700 exist: the browser maps 300/500 to regular and 600 to bold.
+const abar = localFont({
+  src: [
+    { path: "./fonts/abar-regular.woff2", weight: "400" },
+    { path: "./fonts/abar-bold.woff2", weight: "700" },
+  ],
+  variable: "--font-abar",
   display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -29,7 +32,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fa" dir="rtl" className={`${ibmPlexSansArabic.variable} h-full`}>
+    <html lang="fa" dir="rtl" className={`${abar.variable} h-full`}>
       <body className="min-h-full font-sans antialiased">
         {children}
         <Footer />
